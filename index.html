@@ -74,7 +74,7 @@ html{scroll-padding-top:60px}.lg{display:none}.band{padding-block:14px}h1{font-s
 .pg{flex-wrap:nowrap}.pg .b{flex:none;min-height:42px;padding:0 12px}.pg span{flex:1;text-align:center;font-size:14px;line-height:1.35}
 footer ul{font-size:14px}}
 </style></head><body>
-<header class="band"><h1>S19 特性階梯計算器</h1><p>點選徽章和英雄，立即算出開到 9、13、14 個特性最少要幾人口。10 到 12 個沒有獎勵。</p></header>
+<header class="band"><h1>S19 特性階梯計算器</h1><p>*10 到 12 沒有獎勵</p></header>
 <nav class="band bar" id="bar" aria-live="polite"></nav>
 <main class="band" id="lay">
 <div class="pan" id="emb">
@@ -180,7 +180,6 @@ $('q').oninput=e=>{S.q=e.target.value;save();drawH()};$('ft').onchange=e=>{S.ft=
 $('lk').onchange=e=>{S.lk=e.target.checked;change()};$('kd').onchange=e=>{S.kd=+e.target.value;change()};$('mc').onchange=e=>{S.mc=+e.target.value;change()};
 $('ec').onclick=()=>{S.emb={};change()};$('hc').onclick=()=>{S.inc=[];S.exc=[];change()};
 $('res').onclick=e=>{const p=e.target.dataset.p;if(p){const[t,d]=p.split(',').map(Number);pg[t]=(pg[t]||0)+d;drawR();refocus(`[data-p="${p}"]:not(:disabled)`)}};
-$('how').open=!matchMedia('(max-width:560px)').matches;
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }</script></body></html>
