@@ -58,29 +58,43 @@ header p,footer{font-size:calc(16px*var(--th,1))}.bar{font-size:calc(13px*var(--
 #rs{display:grid;grid-template-columns:repeat(var(--rc,1),minmax(0,1fr));gap:0 28px}
 @container(max-width:640px){#rs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.pan{grid-column:span 12!important}}
-@media(max-width:560px){.bar a{display:block}.bar b{display:block}.top .sp{margin-left:0}.rh{--n:42px}}
+footer summary{font-size:20px;font-weight:700;cursor:pointer}.up{display:none!important}
+@media(max-width:560px){
+html{scroll-padding-top:60px}.lg{display:none}.band{padding-block:14px}h1{font-size:26px;margin-bottom:4px}header p{font-size:14px;line-height:1.45}
+.bar{padding-block:4px;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:center}.bar a,.bar b{display:block}.bar .up{display:flex!important;align-items:center;min-height:40px;padding:0 10px;border:1.5px solid #6d5674;border-radius:8px}
+#lay{gap:18px}.top{gap:8px;margin-bottom:8px}.top .b{min-height:38px;padding:0 12px;font-size:15px}
+.em{gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}.em button{min-height:34px}.em .add{font-size:13px;gap:4px;padding:0 3px}.em i{width:20px;height:20px}.em .mi{width:30px}
+.fil{gap:6px;margin-bottom:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.fil input[type=search],.fil select{width:100%;min-height:40px;height:40px;padding:0 6px}
+.fil .fil{grid-column:1/-1;grid-template-columns:repeat(6,minmax(0,1fr))}.fil .c{width:100%;min-height:38px}
+.gr{grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px 4px;max-height:252px!important}.h i{width:48px;height:48px;border-width:2.5px}.h{font-size:13px}.h u{margin-left:7px;font-size:12px;line-height:17px;padding:0 3px}
+.opt{gap:0 14px}.opt .ck:first-child{flex-basis:100%}.opt select{min-height:40px;height:40px;padding:0 6px}
+#res{padding:2px 12px}.res section{padding-block:16px}.rh{--n:38px;gap:2px 14px;margin-bottom:10px}.rh p,.sub{font-size:14px;line-height:1.45}
+.team{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 4px;margin-bottom:10px}.team .h i{width:52px;height:52px}.team .e{font-size:12px;padding:1px 2px}
+.tr{gap:5px}.tr span{font-size:13px;padding:1px 8px 1px 2px;gap:4px}.tr i{width:20px;height:20px}
+.pg{flex-wrap:nowrap}.pg .b{flex:none;min-height:42px;padding:0 12px}.pg span{flex:1;text-align:center;font-size:14px;line-height:1.35}
+footer ul{font-size:14px}}
 </style></head><body>
 <header class="band"><h1>S19 特性階梯計算器</h1><p>點選徽章和英雄，立即算出開到 9、13、14 個特性最少要幾人口。10 到 12 個沒有獎勵。</p></header>
 <nav class="band bar" id="bar" aria-live="polite"></nav>
 <main class="band" id="lay">
 <div class="pan" id="emb">
-<div class="top"><h2>我有的徽章</h2><span id="en"></span><button class="b sp" id="ec">清除徽章</button></div>
+<div class="top"><h2>我有的徽章</h2><span id="en"></span><button class="b sp" id="ec">清除<span class="lg">徽章</span></button></div>
 <div class="em" id="em"></div></div>
 <div class="pan" id="her">
-<div class="top"><h2>英雄</h2><button class="b" id="mi" aria-pressed="true">點選設為必帶</button><button class="b" id="mx" aria-pressed="false">點選設為排除</button><button class="b sp" id="hc">清除英雄</button></div>
+<div class="top"><h2>英雄</h2><button class="b" id="mi" aria-pressed="true"><span class="lg">點選設為</span>必帶</button><button class="b" id="mx" aria-pressed="false"><span class="lg">點選設為</span>排除</button><button class="b sp" id="hc">清除<span class="lg">英雄</span></button></div>
 <div class="fil"><input type="search" id="q" placeholder="搜尋英雄" aria-label="搜尋英雄"><select id="ft" aria-label="依特性篩選"></select><select id="fl" aria-label="依解鎖篩選"><option value="">解鎖不限</option><option value="0">免解鎖</option><option value="1">需解鎖</option></select><span id="fc" class="fil" style="margin:0"></span></div>
 <div class="gr" id="gr"></div><div class="pick" id="pk"></div>
-<div class="top" style="margin:12px 0 0"><label class="ck"><input type="checkbox" id="lk">計算時可用需解鎖的英雄</label><label class="ck">最高費用 <select id="mc"><option value="3">3 費</option><option value="4">4 費</option><option value="5" selected>5 費</option><option value="7">7 費</option></select></label><label class="ck">K/DA 最高星級（含徽章持有者） <select id="kd"><option value="1">1 星，需 3 人</option><option value="2" selected>2 星，需 2 人</option><option value="3">3 星，需 1 人</option></select></label></div>
+<div class="top opt" style="margin:12px 0 0"><label class="ck"><input type="checkbox" id="lk"><span>計算時可用需解鎖的英雄</span></label><label class="ck">最高費用 <select id="mc"><option value="3">3 費</option><option value="4">4 費</option><option value="5" selected>5 費</option><option value="7">7 費</option></select></label><label class="ck"><span>K/DA 最高星級<span class="lg">（含徽章持有者）</span></span> <select id="kd"><option value="1">1 星，需 3 人</option><option value="2" selected>2 星，需 2 人</option><option value="3">3 星，需 1 人</option></select></label></div>
 </div>
 <div class="pan res" id="res"><div id="rs"></div></div></main>
-<footer class="band"><h2>計算方式</h2><ul>
+<footer class="band"><details id="how"><summary>計算方式</summary><ul>
 <li>只算非唯一特性，單一英雄專屬的特性（例如合成波、探戈）不算。</li>
 <li>徽章只能給沒有該特性的英雄，每人最多 3 件。畫面標的是其中一種放法。</li>
 <li>K/DA 要總星級 3，成員和 K/DA 徽章持有者都照自己的星數加。依你選的最高星級，1 星需 3 人、2 星需 2 人、3 星需 1 人。只靠 2 人時至少一名要 2 星，只靠 1 人時那名要 3 星。</li>
 <li>人口相同時，總費用較低的排前面；費用也相同時，需解鎖英雄較少的排前面。沒有評估戰力，也不保證列出所有陣容。</li>
 <li>人口最多算到 10。索娜的「合作」每場組合不同，沒有計入。巴龍納什佔 2 人口。</li>
 <li>資料是 19.2b：名稱與圖片來自 Riot Data Dragon，特性門檻由台服對戰紀錄整理，獎勵參考 <a href="https://tftacademy.com/tools/tables/trait-ladder">TFTAcademy</a>，解鎖條件參考 <a href="https://seemeta.com/en/tft/set-19/unlocks">seemeta</a>。</li>
-<li>非 Riot Games 官方工具。</li></ul></footer>
+<li>非 Riot Games 官方工具。</li></ul></details></footer>
 <script src="data.js"></script><script src="solver.js"></script>
 <script>{
 const $=i=>document.getElementById(i),{C,T,N,E}=DATA,TG=[[9,'10 金、隨機 5 費英雄 2 個、幸運道具寶箱'],[13,'15 金、聖光竊賊手套、英雄複製裝置、裝備移除器'],[14,'10 金、傑作升級道具']];
@@ -116,20 +130,20 @@ function drawH(){
 const kda=()=>4-S.kd; // 啟動 K/DA 需要的人數
 const embA=()=>T.map(t=>S.emb[t]||0);
 function drawR(){
-  $('bar').innerHTML=TG.map(([t])=>{const r=R[t];return`<a href="#t${t}">${t} 個特性 <b>${!r?'計算中':r.ok?r.slots+' 人口':'湊不到'}</b></a>`}).join('');
+  $('bar').innerHTML=TG.map(([t])=>{const r=R[t];return`<a href="#t${t}">${t} 個特性 <b>${!r?'計算中':r.ok?r.slots+' 人口':'湊不到'}</b></a>`}).join('')+'<a class="up" href="#emb" aria-label="回到選徽章">↑ 徽章</a>';
   const emb=embA();
-  $('rs').innerHTML=TG.map(([t,rw])=>{const r=R[t];
+  $('rs').innerHTML=TG.map(([t,rw],ix)=>{const r=R[t],q=ix&&R[TG[ix-1][0]],same=r&&q&&!r.ok&&!q.ok&&r.best.act&&r.best.act==q.best.act;
     if(!r)return`<section id="t${t}"><div class="rh"><strong>…</strong><div><h2>${t} 個特性</h2><p>計算中</p></div></div></section>`;
     const teams=r.ok?r.teams:r.best.team?[r.best.team]:[],p=Math.min(pg[t]||0,Math.max(0,teams.length-1)),tm=teams[p],ft=tm&&SOLVER.fit(tm,emb,kda());
     const a=A[t],tip=!S.lk&&a&&a.ok&&(!r.ok||a.slots<r.slots)?`<p class="tip">勾選「可用需解鎖的英雄」後，${a.slots} 人口就能湊到。</p>`:'';
     let body='';
-    if(tm){const{act,put:pl}=ft,cnt=SOLVER.counts(tm),kd=T.indexOf('K/DA'),used={};pl.forEach(([x])=>used[x]=(used[x]||0)+1);const kn=act.includes(kd)?cnt[kd]+(used[kd]||0):0;
+    if(tm&&!same){const{act,put:pl}=ft,cnt=SOLVER.counts(tm),kd=T.indexOf('K/DA'),used={};pl.forEach(([x])=>used[x]=(used[x]||0)+1);const kn=act.includes(kd)?cnt[kd]+(used[kd]||0):0;
       const spare=T.flatMap((x,i)=>emb[i]>(used[i]||0)?[x+(emb[i]-(used[i]||0)>1?' ×'+(emb[i]-(used[i]||0)):'')]:[]);
       body=`<div class="team">${[...tm].sort((x,y)=>C[x][2]-C[y][2]).map(i=>tile(i,'',pl.filter(z=>z[1]==i).map(z=>`<span class="e">＋${T[z[0]]}</span>`).join(''))).join('')}</div>
       <div class="tr" aria-label="啟動的特性">${act.map(x=>`<span><i class="s" ${sp(ti(x))}></i>${T[x]} ${cnt[x]+(used[x]||0)}</span>`).join('')}</div>
       ${kn==1?'<p class="sub">K/DA 只有 1 人，這名英雄要 3 星。</p>':kn==2?'<p class="sub">K/DA 只有 2 人，至少一名要 2 星。</p>':''}${spare.length?`<p class="sub">沒用到的徽章：${spare.join('、')}</p>`:''}
       ${teams.length>1?`<div class="pg" style="margin-top:10px"><button class="b" data-p="${t},-1" ${p?'':'disabled'}>上一套</button><span>第 ${p+1} 套，找到 ${r.total||teams.length} 套${r.total>teams.length?'（只列前 40 套）':''}</span><button class="b" data-p="${t},1" ${p<teams.length-1?'':'disabled'}>下一套</button></div>`:''}`}
-    return`<section id="t${t}"><div class="rh"><strong>${r.ok?r.slots+'<small>人口</small>':'—'}</strong><div><h2>${t} 個特性${r.ok&&tm&&ft.act.length>t?`（這套實際開 ${ft.act.length} 個）`:''}</h2><p>獎勵：${rw}</p>${r.ok?'':`<p>10 人口內沒找到${r.best.act?`，最多找到 ${r.best.act} 個，如下`:'。必帶英雄可能超過 10 人口'}。</p>`}${tip}</div></div>${body}</section>`}).join('');
+    return`<section id="t${t}"><div class="rh"><strong>${r.ok?r.slots+'<small>人口</small>':'—'}</strong><div><h2>${t} 個特性${r.ok&&tm&&ft.act.length>t?`（這套實際開 ${ft.act.length} 個）`:''}</h2><p>獎勵：${rw}</p>${r.ok?'':`<p>10 人口內沒找到${r.best.act?`，最多找到 ${r.best.act} 個，${same?`陣容同「${TG[ix-1][0]} 個特性」`:'如下'}`:'。必帶英雄可能超過 10 人口'}。</p>`}${tip}</div></div>${body}</section>`}).join('');
 }
 function calc(){
   R={};A={};pg={};const id=++run;
@@ -166,6 +180,7 @@ $('q').oninput=e=>{S.q=e.target.value;save();drawH()};$('ft').onchange=e=>{S.ft=
 $('lk').onchange=e=>{S.lk=e.target.checked;change()};$('kd').onchange=e=>{S.kd=+e.target.value;change()};$('mc').onchange=e=>{S.mc=+e.target.value;change()};
 $('ec').onclick=()=>{S.emb={};change()};$('hc').onclick=()=>{S.inc=[];S.exc=[];change()};
 $('res').onclick=e=>{const p=e.target.dataset.p;if(p){const[t,d]=p.split(',').map(Number);pg[t]=(pg[t]||0)+d;drawR();refocus(`[data-p="${p}"]:not(:disabled)`)}};
+$('how').open=!matchMedia('(max-width:560px)').matches;
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }</script></body></html>
